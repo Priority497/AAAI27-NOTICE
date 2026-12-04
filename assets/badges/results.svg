@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="24" role="img" aria-label="Results Tables">
+  <clipPath id="corners"><rect width="109" height="24" rx="4"/></clipPath>
+  <g clip-path="url(#corners)"><rect width="56" height="24" fill="#343b42"/><rect x="56" width="53" height="24" fill="#885234"/></g>
+  <g fill="white" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12"><text x="28.0" y="16.5">Results</text><text x="82.5" y="16.5">Tables</text></g>
+</svg>
