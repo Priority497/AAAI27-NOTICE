@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027/resolve/main/fashion_iq_data_train_noisy.json?download=true"><img src="assets/badges/fashioniq.svg" height="24" alt="FashionIQ annotations"></a>&nbsp; <a href="https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027/resolve/main/cirr_train_noisy.json?download=true"><img src="assets/badges/cirr.svg" height="24" alt="CIRR annotations"></a>&nbsp; <a href="#experiment-results"><img src="assets/badges/results.svg" height="24" alt="Results tables"></a>
+  <a href="https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027">🤗 Hugging Face</a>
 </p>
 
 ## 📌 Introduction
@@ -60,7 +60,7 @@ Run the scripts from the repository root so Python imports the project's bundled
 ├── test_BLIP2.py                     # FashionIQ and CIRR validation metrics
 ├── run_cirr_test.sh                  # Run CIRR test prediction from a checkpoint directory
 ├── cirr_sub_BLIP2.py                 # Write full-gallery and group rankings for CIRR
-├── datasets.py                       # Read annotations and apply training noise
+├── datasets.py                       # Load training data and apply noise
 ├── data_utils.py                     # Image preprocessing
 ├── utils.py                          # Logging and metric utilities
 ├── lavis/                            # Bundled model code and configurations
@@ -74,12 +74,7 @@ Run the scripts from the repository root so Python imports the project's bundled
 
 Obtain the benchmark images, captions, and image splits from the [FashionIQ repository](https://github.com/XiaoxiaoGuo/fashion-iq) and the [CIRR repository](https://github.com/Cuberick-Orion/CIRR).
 
-Download the NOTICE training annotations from [iLearn-Lab/Noise-CIR-AAAI2027 on Hugging Face](https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027). Place each JSON file in the location shown below before training. Both dataset roots can be anywhere on disk.
-
-| Dataset | Download from Hugging Face | Where to place it in your dataset |
-| --- | --- | --- |
-| FashionIQ | [fashion_iq_data_train_noisy.json](https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027/resolve/main/fashion_iq_data_train_noisy.json?download=true) | Place the file directly in the FashionIQ root, alongside the `captions/` and `image_splits/` directories. |
-| CIRR | [cirr_train_noisy.json](https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027/resolve/main/cirr_train_noisy.json?download=true) | Place the file inside the CIRR root’s `captions/` directory, alongside `cap.rc2.train.json`. |
+The Hugging Face dataset linked above contains the NOTICE training files for FashionIQ and CIRR. Place each JSON file in the local directory shown below.
 
 ### FashionIQ layout
 
@@ -87,7 +82,7 @@ In the filenames below, `<category>` stands for `dress`, `shirt`, or `toptee`.
 
 ```text
 FashionIQ/
-├── fashion_iq_data_train_noisy.json   # NOTICE training annotations
+├── fashion_iq_data_train_noisy.json   # NOTICE training data
 ├── captions/
 │   ├── cap.<category>.train.json
 │   ├── cap.<category>.val.json
@@ -109,7 +104,7 @@ Include all three caption correction dictionaries. On the first run, the loader 
 ```text
 CIRR/
 ├── captions/
-│   ├── cirr_train_noisy.json      # NOTICE training annotations
+│   ├── cirr_train_noisy.json      # NOTICE training data
 │   ├── cap.rc2.train.json
 │   ├── cap.rc2.val.json
 │   └── cap.rc2.test1.json
