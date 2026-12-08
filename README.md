@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027">🤗 Hugging Face</a>
+  <strong>Data Download:</strong> <a href="https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027">🤗 Hugging Face</a>
 </p>
 
 ## 📌 Introduction
