@@ -1,8 +1,7 @@
 <h1 align="center">NOTICE: Relation-Level Noise Benchmark and Reliability Calibration for Composed Image Retrieval</h1>
 
 <p align="center">
-  <strong>Xiangrun Li</strong> &ensp; <strong>Zixu Li</strong> &ensp; <strong>Zhiwei Chen</strong> &ensp; <strong>Zhiheng Fu</strong> &ensp; <br>
-  <strong>Mingyu Zhang</strong> &ensp; <strong>Fangxu Liu</strong> &ensp; <strong>Yupeng Hu</strong><sup>*</sup>
+  <strong>Xiangrun Li</strong> &ensp; <strong>Zixu Li</strong> &ensp; <strong>Zhiwei Chen</strong> &ensp; <strong>Zhiheng Fu</strong> &ensp; <strong>Mingyu Zhang</strong> &ensp; <strong>Fangxu Liu</strong> &ensp; <strong>Yupeng Hu</strong><sup>*</sup>
 </p>
 
 <p align="center">
