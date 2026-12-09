@@ -14,7 +14,7 @@
 </p>
 
 ## 📰 News and Updates
-
+- **[Dec 2026]** 🚀 We have officially released the training and testing code for NOTICE!
 - **[Dec 2026]** 🎉 **NOTICE** has been accepted by **AAAI 2027**!
 
 ## 📌 Introduction
