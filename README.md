@@ -11,14 +11,12 @@
 </p>
 
 <p align="center">
-  <a href="mailto:liixiangrun@mail.sdu.edu.cn">liixiangrun@mail.sdu.edu.cn</a> · <a href="mailto:lizixu.cs@gmail.com">lizixu.cs@gmail.com</a><br>
-  <a href="mailto:zivczw@gmail.com">zivczw@gmail.com</a> · <a href="mailto:fuzhiheng8@gmail.com">fuzhiheng8@gmail.com</a><br>
-  <a href="mailto:zhmingyu.cs@gmail.com">zhmingyu.cs@gmail.com</a> · <a href="mailto:liufangxu@mail.sdu.edu.cn">liufangxu@mail.sdu.edu.cn</a> · <a href="mailto:huyupeng@sdu.edu.cn">huyupeng@sdu.edu.cn</a>
-</p>
-
-<p align="center">
   <strong>Data Download:</strong> <a href="https://huggingface.co/datasets/iLearn-Lab/Noise-CIR-AAAI2027">🤗 Hugging Face</a>
 </p>
+
+## 📰 News and Updates
+
+- **[Dec 2026]** 🎉 **NOTICE** has been accepted by **AAAI 2027**!
 
 ## 📌 Introduction
 
@@ -61,16 +59,23 @@ Noise is injected into the **training sets** at nominal rates of **20%, 50%, and
 
 ## Experiment-Results
 
-The following results summarize NOTICE on **Noise-CIR** at four training noise rates. Values are **mean ± standard deviation over three runs**, expressed as percentages.
+The tables compare NOTICE with existing CIR methods under **0%, 20%, 50%, and 80% training noise** in the **Noise-CIR benchmark**. All retrieval scores are percentages. At 0%, the original training pairs are used.
 
-| Training noise | FashionIQ average | CIRR average |
-| --- | ---: | ---: |
-| 0% | 65.78 ± 0.15 | 81.92 ± 0.26 |
-| 20% | 65.65 ± 0.17 | 78.57 ± 0.06 |
-| 50% | 64.28 ± 0.40 | 75.96 ± 0.47 |
-| 80% | 62.88 ± 0.13 | 72.99 ± 0.92 |
+### FashionIQ
 
-**FashionIQ average** is the mean of R@10 and R@50 across dress, shirt, and toptee. **CIRR average** is the mean of full-gallery R@5 and group Rsub@1.
+![FashionIQ results under Noise-CIR at four training noise rates, including all category-level and average recall metrics.](assets/results-fashioniq.png)
+
+**Table 1. Performance comparison on FashionIQ under the Noise-CIR benchmark.** R@10 and R@50 are reported separately for **dress**, **shirt**, and **toptee**. The Average columns report category-averaged R@10 and R@50, and **AVG.** is the mean of these two category averages.
+
+**†** denotes retraining under the Noise-CIR protocol. Baseline results at 0% noise are quoted from the original papers. NOTICE results at all noise levels and baseline results at nonzero noise levels are averaged over **three runs**, with **± standard deviation shown in subscripts**. **Bold** and <u>underlined</u> means indicate the best and second-best results, respectively.
+
+### CIRR
+
+![CIRR results under Noise-CIR at four training noise rates, including full-gallery and subset recall metrics.](assets/results-cirr.png)
+
+**Table 2. Performance comparison on CIRR under the Noise-CIR benchmark.** **R@K** measures retrieval over the full gallery at K = 1, 5, 10, and 50. **Rsub@K** measures retrieval within each query's candidate group at K = 1, 2, and 3. The final column is the mean of **R@5** and **Rsub@1**.
+
+**†** denotes retraining under the Noise-CIR protocol. Baseline results at 0% noise are quoted from the original papers. NOTICE results at all noise levels and baseline results at nonzero noise levels are averaged over **three runs**, with **± standard deviation shown in subscripts**. **Bold** and <u>underlined</u> means indicate the best and second-best results, respectively.
 
 ## Environment
 
