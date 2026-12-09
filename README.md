@@ -1,13 +1,19 @@
 <h1 align="center">NOTICE: Relation-Level Noise Benchmark and Reliability Calibration for Composed Image Retrieval</h1>
 
 <p align="center">
-  <strong>Xiangrun&nbsp;Li</strong><sup>1</sup> &ensp; <strong>Zixu&nbsp;Li</strong><sup>1</sup> &ensp; <strong>Zhiwei&nbsp;Chen</strong><sup>1</sup> &ensp; <strong>Zhiheng&nbsp;Fu</strong><sup>1</sup><br>
-  <strong>Mingyu&nbsp;Zhang</strong><sup>1</sup> &ensp; <strong>Fangxu&nbsp;Liu</strong><sup>1</sup> &ensp; <strong>Yupeng&nbsp;Hu</strong><sup>1,*</sup>
+  <strong>Xiangrun Li</strong> &ensp; <strong>Zixu Li</strong> &ensp; <strong>Zhiwei Chen</strong> &ensp; <strong>Zhiheng Fu</strong> &ensp; <br>
+  <strong>Mingyu Zhang</strong> &ensp; <strong>Fangxu Liu</strong> &ensp; <strong>Yupeng Hu</strong><sup>*</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup> School of Software, Shandong University, Jinan 250100, China<br>
-  <sup>*</sup> Corresponding author
+  <em>School of Software, Shandong University</em><br>
+  <sup>*</sup>Corresponding author
+</p>
+
+<p align="center">
+  <a href="mailto:liixiangrun@mail.sdu.edu.cn">liixiangrun@mail.sdu.edu.cn</a> · <a href="mailto:lizixu.cs@gmail.com">lizixu.cs@gmail.com</a><br>
+  <a href="mailto:zivczw@gmail.com">zivczw@gmail.com</a> · <a href="mailto:fuzhiheng8@gmail.com">fuzhiheng8@gmail.com</a><br>
+  <a href="mailto:zhmingyu.cs@gmail.com">zhmingyu.cs@gmail.com</a> · <a href="mailto:liufangxu@mail.sdu.edu.cn">liufangxu@mail.sdu.edu.cn</a> · <a href="mailto:huyupeng@sdu.edu.cn">huyupeng@sdu.edu.cn</a>
 </p>
 
 <p align="center">
@@ -16,25 +22,55 @@
 
 ## 📌 Introduction
 
-NOTICE learns composed image retrieval from noisy training triplets. Given a reference image and a text description of the desired change, the model retrieves a target image. During training, NOTICE estimates how reliably each query matches its paired target and uses that confidence to weight a calibration loss alongside the retrieval loss.
+**Noise-CIR** is a benchmark for relation-level noise in composed image retrieval (CIR). Each query combines a reference image and modification text to retrieve a target image. The benchmark models cases where the elements remain semantically plausible while the conditional reference-to-target relation is corrupted.
 
-[Experiment-Results](#experiment-results) · [Environment](#environment) · [Project Structure](#project-structure) · [Data Preparation](#data-preparation) · [Quick Start](#quick-start)
+**NOTICE (Noisy Triplet Relation Calibration Network)** learns from these triplets through two components. **Triplet Relation Reliability Estimation (TRE)** combines dual-space structural consistency with reference-bypass evidence to estimate a detached reliability prior. **Reliability-Guided Asymmetric Calibration (RAC)** retains negative discrimination for every query and uses the prior to control excessive positive matching to unreliable targets.
+
+[Noise-CIR Benchmark](#noise-cir-benchmark) · [NOTICE Framework](#notice-framework) · [Experiment-Results](#experiment-results) · [Environment](#environment) · [Data Preparation](#data-preparation) · [Quick Start](#quick-start)
+
+## Noise-CIR Benchmark
+
+### Figure 1. CIR and relation-level noise
+
+![Figure 1. CIR task, observed noise distribution, Noise-CIR examples, and random-shuffling settings.](assets/figure-1.png)
+
+**Figure 1** illustrates the CIR task, the relation-level noise risks observed in **600 manually reviewed training triplets** from FashionIQ and CIRR, and representative corruption settings. Noise-CIR models **Editing Omission Noise (EON)**, **Constrained Mismatched Noise (CMN)**, and **Query Semantic Drift Noise (QSDN)**. The final panel presents the random-shuffling settings used in prior noisy-triplet studies.
+
+### Figure 2. Noise-CIR construction pipeline
+
+![Figure 2. Construction of editing omission, query semantic drift, and constrained mismatched noise.](assets/figure-2.png)
+
+**Figure 2** shows how the three noise candidates are constructed.
+
+- **EON** uses Qwen3-4B to extract modification attributes, remove a subset, and produce a fluent but incomplete edit.
+- **CMN** uses SigLIP to select a semantically similar text or target image that introduces an attribute conflict.
+- **QSDN** uses Qwen3-VL-4B to generate a target-oriented description, weakening the dependence on the reference image.
+
+Noise is injected into the **training sets** at nominal rates of **20%, 50%, and 80%**. The selected triplets receive cached EON, CMN, and QSDN candidates in equal proportions. At **0%**, the original pairs are used. The original validation/test sets and evaluation protocols are preserved.
+
+## NOTICE Framework
+
+### Figure 3. Reliability estimation and asymmetric calibration
+
+![Figure 3. NOTICE combines Triplet Relation Reliability Estimation with Reliability-Guided Asymmetric Calibration.](assets/figure-3.png)
+
+**Figure 3** presents the two components of NOTICE.
+
+- **TRE** compares batch-wise relation profiles in the composed-query and target-image spaces. It also measures reference-bypass risk using the stability of predictions under reference permutation and the strength of modification-text-to-target matching. These signals produce a **detached triplet relation reliability prior**.
+- **RAC** assigns equal negative-discrimination weight to every query. Its positive calibration term penalizes annotated target scores above a tolerance boundary, applying a larger penalty to the same excess when the annotation is less reliable. The batch contribution is normalized by the total unreliability.
 
 ## Experiment-Results
 
-The tables compare retrieval performance at four training noise ratios (0%, 20%, 50%, and 80%). All recall values are percentages. At 0%, the data loader uses the original training pairs.
+The following results summarize NOTICE on **Noise-CIR** at four training noise rates. Values are **mean ± standard deviation over three runs**, expressed as percentages.
 
-### FashionIQ
+| Training noise | FashionIQ average | CIRR average |
+| --- | ---: | ---: |
+| 0% | 65.78 ± 0.15 | 81.92 ± 0.26 |
+| 20% | 65.65 ± 0.17 | 78.57 ± 0.06 |
+| 50% | 64.28 ± 0.40 | 75.96 ± 0.47 |
+| 80% | 62.88 ± 0.13 | 72.99 ± 0.92 |
 
-Recall at ranks 10 and 50 on the validation set, reported for dress, shirt, and toptee. The last column averages the six category-level recall scores.
-
-![FashionIQ validation results. At 80% training noise, NOTICE achieves 62.88% average recall across categories and ranks.](assets/results-fashioniq.png)
-
-### CIRR
-
-Recall over the full gallery (R@K) and within each query’s candidate group (Rsub@K). The last column averages full-gallery R@5 and group Rsub@1.
-
-![CIRR retrieval results. At 80% training noise, NOTICE achieves 75.95% full-gallery R@5 and 70.03% group Rsub@1.](assets/results-cirr.png)
+**FashionIQ average** is the mean of R@10 and R@50 across dress, shirt, and toptee. **CIRR average** is the mean of full-gallery R@5 and group Rsub@1.
 
 ## Environment
 
@@ -67,7 +103,7 @@ Run the scripts from the repository root so Python imports the project's bundled
 │   └── models/blip2_models/
 │       ├── blip2.py                  # BERT and vision encoder initialization
 │       └── blip2_cir.py              # NOTICE retrieval model and training losses
-└── assets/                           # Result tables and README badges
+└── assets/                           # Figures and README resources
 ```
 
 ## Data Preparation
